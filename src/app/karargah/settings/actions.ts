@@ -5,6 +5,7 @@ import { supabase, supabaseAdmin } from '@/utils/supabase';
 
 export async function getSettings(key: string): Promise<any> {
     try {
+        if (!supabase) return null;
         const { data, error } = await supabase
             .from('settings')
             .select('value')
@@ -21,6 +22,7 @@ export async function getSettings(key: string): Promise<any> {
 
 export async function saveSettings(key: string, value: any) {
     try {
+        if (!supabaseAdmin) return { success: false, error: 'Database connection not ready.' };
         const { error } = await supabaseAdmin
             .from('settings')
             .upsert({ key, value, updated_at: new Date().toISOString() });

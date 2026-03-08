@@ -5,6 +5,7 @@ import { supabase, supabaseAdmin } from '@/utils/supabase';
 
 export async function getPostBySlug(slug: string): Promise<any> {
     try {
+        if (!supabase) return null;
         const { data, error } = await supabase
             .from('posts')
             .select('*')
@@ -29,6 +30,7 @@ export async function getPostBySlug(slug: string): Promise<any> {
 
 export async function getPosts(): Promise<any[]> {
     try {
+        if (!supabase) return [];
         const { data, error } = await supabase
             .from('posts')
             .select('*')
@@ -85,6 +87,7 @@ export async function savePost(formData: {
         };
 
         let result;
+        if (!supabaseAdmin) return { success: false, error: 'Database connection not ready.' };
         if (oldSlug) {
             // Update
             result = await supabaseAdmin
