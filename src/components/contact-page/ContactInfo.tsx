@@ -10,7 +10,6 @@ import gradientOne from '@public/images/ns-img-510.png';
 import Image from 'next/image';
 import Link from 'next/link';
 import RevealAnimation from '../animation/RevealAnimation';
-import { saveFormSubmission } from '@/app/karargah/forms/actions';
 
 const contactInfoItems = [
   {

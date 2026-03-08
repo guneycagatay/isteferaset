@@ -56,11 +56,11 @@ export default function SettingsAdminPage() {
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="siteName">Site İsmi</Label>
-                            <Input id="siteName" value={siteName} onChange={(e) => setSiteName(e.target.value)} />
+                            <Input id="siteName" value={siteName} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSiteName(e.target.value)} />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="adminEmail">Admin E-posta</Label>
-                            <Input id="adminEmail" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} />
+                            <Input id="adminEmail" value={adminEmail} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAdminEmail(e.target.value)} />
                         </div>
                         <Button onClick={handleSave} disabled={isSaving}>
                             {isSaving ? 'Kaydediliyor...' : 'Kaydet'}

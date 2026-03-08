@@ -207,7 +207,7 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
         return (
             <main className="bg-background-3 dark:bg-background-7">
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-                <BlogContent blog={adaptedBlog} />
+                <BlogContent blog={adaptedBlog as any} />
             </main>
         );
     }
