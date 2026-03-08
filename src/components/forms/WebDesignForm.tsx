@@ -16,14 +16,15 @@ export default function WebDesignForm() {
     const handlePrev = () => setStep(s => Math.max(s - 1, 1));
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setIsSubmitting(true);
 
         const message = `Merhaba, ${formData.serviceMilli || 'Web Sitesi'} projem için teklif almak istiyorum.\n\nİsim: ${formData.name}\nTelefon: ${formData.phone}\nİlgilendiğim Hizmet: ${formData.serviceMilli || 'Belirtilmedi'}\nSoru / Detaylar: ${formData.details || 'Belirtilmedi'}`;
         const whatsappUrl = `https://wa.me/905519874007?text=${encodeURIComponent(message)}`;
 
-        window.open(whatsappUrl, '_blank');
+        // Use window.location.href for more reliable redirection
+        window.location.href = whatsappUrl;
 
         setIsSubmitting(false);
         setStep(4); // Success step

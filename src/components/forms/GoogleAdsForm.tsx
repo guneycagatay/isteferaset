@@ -16,14 +16,15 @@ export default function GoogleAdsForm() {
     const handlePrev = () => setStep(s => Math.max(s - 1, 1));
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setIsSubmitting(true);
 
         const message = `Merhaba, Google Ads başvuru formunu doldurdum.\n\nİsim: ${formData.name}\nTelefon: ${formData.phone}\nReklam Tipi: ${formData.adsType || 'Belirtilmedi'}\nDetay: ${formData.details || 'Belirtilmedi'}`;
         const whatsappUrl = `https://wa.me/905519874007?text=${encodeURIComponent(message)}`;
 
-        window.open(whatsappUrl, '_blank');
+        // Use window.location.href for more reliable redirection
+        window.location.href = whatsappUrl;
 
         setIsSubmitting(false);
         setStep(4);
