@@ -1,26 +1,44 @@
 'use server';
 
-import fs from 'fs';
-import path from 'path';
 import { revalidatePath } from 'next/cache';
-import matter from 'gray-matter';
+import { supabase, supabaseAdmin } from '@/utils/supabase';
 
 export async function getPostBySlug(slug: string): Promise<any> {
     try {
-        const filePath = path.join(process.cwd(), 'src/data/blogs', `${slug}.md`);
-        if (!fs.existsSync(filePath)) return null;
+        const { data, error } = await supabase
+            .from('posts')
+            .select('*')
+            .eq('slug', slug)
+            .single();
 
-        const fileContent = fs.readFileSync(filePath, 'utf8');
-        const { data, content } = matter(fileContent);
+        if (error || !data) return null;
 
         return {
             ...data,
-            slug,
-            content
+            // Map database fields back to frontend expected names if necessary
+            author_image: data.author_image,
+            publish_date: data.publish_date,
+            meta_title: data.meta_title,
+            read_time: data.read_time
         };
     } catch (error) {
         console.error('Get post error:', error);
         return null;
+    }
+}
+
+export async function getPosts(): Promise<any[]> {
+    try {
+        const { data, error } = await supabase
+            .from('posts')
+            .select('*')
+            .order('publish_date', { ascending: false });
+
+        if (error) throw error;
+        return data || [];
+    } catch (error) {
+        console.error('Get posts error:', error);
+        return [];
     }
 }
 
@@ -52,38 +70,35 @@ export async function savePost(formData: {
             authorImage
         } = formData;
 
-        const fileName = `${slug}.md`;
-        const filePath = path.join(process.cwd(), 'src/data/blogs', fileName);
-
-        // Handle slug change: delete old file if slug changed
-        if (oldSlug && oldSlug !== slug) {
-            const oldPath = path.join(process.cwd(), 'src/data/blogs', `${oldSlug}.md`);
-            if (fs.existsSync(oldPath)) {
-                fs.unlinkSync(oldPath);
-            }
-        }
-
-        // Ensure directory exists (though it should)
-        const dir = path.dirname(filePath);
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
-        }
-
-        const data = {
+        const postData = {
             tag,
             author,
-            authorImage: authorImage || '/images/ns-avatar-9.png',
-            publishDate,
+            author_image: authorImage || '/images/ns-avatar-9.png',
+            publish_date: publishDate,
             title,
-            metaTitle: (metaTitle || '').trim(),
+            meta_title: (metaTitle || '').trim(),
             description,
+            content,
             thumbnail: thumbnail || '/images/ns-img-435.png',
-            readTime: readTime || '5 dk okuma',
+            read_time: readTime || '5 dk okuma',
+            slug
         };
 
-        // Use gray-matter to generate valid YAML frontmatter (avoids quote/escape issues)
-        const markdown = matter.stringify(content || '', data);
-        fs.writeFileSync(filePath, markdown, 'utf8');
+        let result;
+        if (oldSlug) {
+            // Update
+            result = await supabaseAdmin
+                .from('posts')
+                .update(postData)
+                .eq('slug', oldSlug);
+        } else {
+            // New Post
+            result = await supabaseAdmin
+                .from('posts')
+                .insert([postData]);
+        }
+
+        if (result.error) throw result.error;
 
         revalidatePath('/blog');
         revalidatePath('/karargah/posts');
@@ -91,24 +106,24 @@ export async function savePost(formData: {
         return { success: true };
     } catch (error) {
         console.error('Save post error:', error);
-        return { success: false, error: 'Dosya kaydedilirken bir hata oluştu.' };
+        return { success: false, error: 'Veritabanına kaydedilirken bir hata oluştu.' };
     }
 }
 
 export async function deletePost(slug: string) {
     try {
-        const filePath = path.join(process.cwd(), 'src/data/blogs', `${slug}.md`);
+        const { error } = await supabaseAdmin
+            .from('posts')
+            .delete()
+            .eq('slug', slug);
 
-        if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
-            revalidatePath('/blog');
-            revalidatePath('/karargah/posts');
-            return { success: true };
-        }
+        if (error) throw error;
 
-        return { success: false, error: 'Dosya bulunamadı.' };
+        revalidatePath('/blog');
+        revalidatePath('/karargah/posts');
+        return { success: true };
     } catch (error) {
         console.error('Delete post error:', error);
-        return { success: false, error: 'Dosya silinirken bir hata oluştu.' };
+        return { success: false, error: 'Verinin silinmesi sırasında bir hata oluştu.' };
     }
 }

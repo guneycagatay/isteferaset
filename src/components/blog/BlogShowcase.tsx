@@ -1,10 +1,20 @@
 import { IBlogPost } from '@/interface';
-import getMarkDownData from '@/utils/getMarkDownData';
 import RevealAnimation from '../animation/RevealAnimation';
 import BlogPaginationWrapper from './BlogPaginationWrapper';
+import { getPosts } from '@/app/karargah/posts/actions';
 
-const BlogShowcase = () => {
-  const blogs = getMarkDownData<IBlogPost & { [key: string]: unknown }>('src/data/blogs');
+const BlogShowcase = async () => {
+  const dbPosts = await getPosts();
+
+  // Adapt database posts to what the frontend expects
+  const blogs = dbPosts.map(post => ({
+    ...post,
+    authorImage: post.author_image,
+    publishDate: post.publish_date,
+    readTime: post.read_time,
+    metaTitle: post.meta_title
+  })) as (IBlogPost & { [key: string]: unknown })[];
+
   return (
     <section className="relative py-14 md:py-16 lg:py-[88px] xl:py-[100px] overflow-hidden">
       {/* Ambient Background */}

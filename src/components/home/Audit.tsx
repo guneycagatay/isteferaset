@@ -32,7 +32,7 @@ const Audit = () => {
             </div>
             <RevealAnimation delay={0.4}>
               <figure className="overflow-hidden rounded-2xl bg-[#D9D9D9]">
-                <Image src={auditImage} alt="audit image" className="size-full object-cover" />
+                <Image src={auditImage} alt="audit image" className="size-full object-cover" priority />
               </figure>
             </RevealAnimation>
           </div>

@@ -1,9 +1,43 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { getSettings, saveSettings } from './actions';
 
 export default function SettingsAdminPage() {
+    const [siteName, setSiteName] = useState('');
+    const [adminEmail, setAdminEmail] = useState('');
+    const [isLoading, setIsLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
+
+    useEffect(() => {
+        async function load() {
+            const general = await getSettings('general');
+            if (general) {
+                setSiteName(general.siteName || '');
+                setAdminEmail(general.adminEmail || '');
+            }
+            setIsLoading(false);
+        }
+        load();
+    }, []);
+
+    const handleSave = async () => {
+        setIsSaving(true);
+        const result = await saveSettings('general', { siteName, adminEmail });
+        if (result.success) {
+            alert('Ayarlar başarıyla kaydedildi!');
+        } else {
+            alert('Hata: ' + result.error);
+        }
+        setIsSaving(false);
+    };
+
+    if (isLoading) return <div className="p-10">Yükleniyor...</div>;
+
     return (
         <div className="space-y-6">
             <div>
@@ -22,13 +56,15 @@ export default function SettingsAdminPage() {
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="siteName">Site İsmi</Label>
-                            <Input id="siteName" />
+                            <Input id="siteName" value={siteName} onChange={(e) => setSiteName(e.target.value)} />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="adminEmail">Admin E-posta</Label>
-                            <Input id="adminEmail" />
+                            <Input id="adminEmail" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} />
                         </div>
-                        <Button>Kaydet</Button>
+                        <Button onClick={handleSave} disabled={isSaving}>
+                            {isSaving ? 'Kaydediliyor...' : 'Kaydet'}
+                        </Button>
                     </CardContent>
                 </Card>
             </div>

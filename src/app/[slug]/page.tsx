@@ -8,6 +8,7 @@ import getMarkDownData from '@/utils/getMarkDownData';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '../robots';
+import { getPostBySlug } from '../karargah/posts/actions';
 
 const toBaseUrl = (value: string) => value.replace(/\/+$/, '');
 
@@ -168,7 +169,50 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
         );
     }
 
-    // Blog
+    // Blog (Check Supabase first for real-time updates)
+    const dbPost = await getPostBySlug(slug);
+    if (dbPost) {
+        const published = toIsoDate(dbPost.publish_date);
+        const modified = toIsoDate(dbPost.lastModified ?? dbPost.updated_at);
+        const jsonLd = buildJsonLd('BlogPosting', pageUrl, {
+            headline: String(dbPost.title ?? ''),
+            description: String(dbPost.description ?? ''),
+            datePublished: published,
+            dateModified: modified ?? published,
+            author: dbPost.author
+                ? {
+                    '@type': 'Person',
+                    name: String(dbPost.author),
+                }
+                : undefined,
+            image: dbPost.thumbnail ? `${baseUrl}${String(dbPost.thumbnail)}` : undefined,
+        });
+
+        // Adapt dbPost to what BlogContent expects (it expects a gray-matter like object)
+        const adaptedBlog = {
+            data: {
+                title: dbPost.title,
+                description: dbPost.description,
+                author: dbPost.author,
+                authorImage: dbPost.author_image,
+                publishDate: dbPost.publish_date,
+                thumbnail: dbPost.thumbnail,
+                readTime: dbPost.read_time,
+                tag: dbPost.tag,
+                metaTitle: dbPost.meta_title
+            },
+            content: dbPost.content
+        };
+
+        return (
+            <main className="bg-background-3 dark:bg-background-7">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                <BlogContent blog={adaptedBlog} />
+            </main>
+        );
+    }
+
+    // Fallback to Blog file (for legacy or build-time consistency)
     content = getMarkDownContent('src/data/blogs/', slug);
     if (content.data?.title) {
         const published = toIsoDate((content.data as any).publishDate);
@@ -180,9 +224,9 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             dateModified: modified ?? published,
             author: (content.data as any).author
                 ? {
-                      '@type': 'Person',
-                      name: String((content.data as any).author),
-                  }
+                    '@type': 'Person',
+                    name: String((content.data as any).author),
+                }
                 : undefined,
             image: (content.data as any).thumbnail ? `${baseUrl}${String((content.data as any).thumbnail)}` : undefined,
         });
@@ -190,7 +234,6 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <main className="bg-background-3 dark:bg-background-7">
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <BlogContent blog={content} />
-                {/* CTA removed as requested */}
             </main>
         );
     }
