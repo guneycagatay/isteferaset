@@ -2,6 +2,7 @@ import RevealAnimation from '@/components/animation/RevealAnimation';
 import GoogleAdsForm from '@/components/forms/GoogleAdsForm';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
     ...defaultMetadata,
@@ -34,9 +35,16 @@ const GoogleReklamlariPage = () => {
                         <RevealAnimation delay={0.2} direction="up" offset={30} className="h-full">
                             <div className="bg-gradient-to-br from-white/70 to-white/30 dark:from-background-6/70 dark:to-background-6/30 backdrop-blur-2xl border border-white/60 dark:border-white/10 h-full rounded-[32px] p-8 md:p-12 shadow-[0_8px_32px_0_rgba(0,0,0,0.05),inset_0_1px_2px_rgba(255,255,255,0.8)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3),inset_0_1px_2px_rgba(255,255,255,0.1)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_16px_48px_0_rgba(0,0,0,0.1)] group overflow-hidden relative">
 
-                                <div className="w-full aspect-video bg-secondary/5 dark:bg-white/5 rounded-[24px] mb-8 flex flex-col items-center justify-center text-secondary/40 dark:text-white/40 border-2 border-dashed border-secondary/20 dark:border-white/20 transition-all duration-300 group-hover:border-secondary/40 dark:group-hover:border-white/40 group-hover:bg-secondary/10 dark:group-hover:bg-white/10">
-                                    <span className="text-4xl mb-3 opacity-50">🔍</span>
-                                    <span className="font-medium text-lg text-center px-4">Arama Ağı Görseli <br /> <span className="text-sm font-normal opacity-75">Örn: "Google'da İlk Sırada Çıkan Bir Reklam Grafiği"</span></span>
+                                <div className="w-full aspect-video rounded-[24px] mb-8 overflow-hidden relative border border-white/50 dark:border-white/10">
+                                    <Image
+                                        src="/images/google-reklamlari/hero.jpg"
+                                        alt="Google Ads reklam yönetimi görseli"
+                                        fill
+                                        priority
+                                        sizes="(max-width: 768px) 100vw, 66vw"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/10 to-transparent pointer-events-none" />
                                 </div>
 
                                 <h3 className="text-heading-4 mb-4 dark:text-white">Neden Google Reklamları?</h3>

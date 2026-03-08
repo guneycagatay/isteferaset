@@ -16,7 +16,16 @@ const getMarkDownData = <T extends MarkdownData = MarkdownData>(
   if (!sortBy) {
     sortBy = 'title';
   }
-  const files = fs.readdirSync(folder);
+  let files: string[] = [];
+  try {
+    files = fs.readdirSync(folder);
+  } catch (error) {
+    if (process.env.NODE_ENV === 'development') {
+      // eslint-disable-next-line no-console
+      console.warn(`Markdown folder not found or unreadable: ${folder}`, error);
+    }
+    return [];
+  }
   const markdownPosts = files.filter((file) => file.endsWith('.md'));
 
   const postsData = markdownPosts

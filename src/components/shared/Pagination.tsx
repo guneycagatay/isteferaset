@@ -68,13 +68,13 @@ const Pagination = ({ totalItems, itemsPerPage, currentPage, onPageChange, class
   };
 
   return (
-    <ul className={cn('flex items-center justify-center gap-2', className)}>
+    <ul className={cn('flex flex-wrap items-center justify-center gap-2 px-1', className)}>
       {/* Previous button */}
       <li className="group">
         <button
           onClick={handlePrevious}
           disabled={currentPage === 1}
-          className="flex w-10 h-10 items-center justify-center border border-stroke-3 cursor-pointer dark:border-stroke-7 rounded-full hover:bg-primary-500 duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent">
+          className="flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center border border-stroke-3 cursor-pointer dark:border-stroke-7 rounded-full hover:bg-primary-500 duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent">
           <span>
             <svg xmlns="http://www.w3.org/2000/svg" width={14} height={12} viewBox="0 0 14 12" fill="none">
               <path
@@ -93,13 +93,13 @@ const Pagination = ({ totalItems, itemsPerPage, currentPage, onPageChange, class
       {pageNumbers.map((page, index) => (
         <li key={index} className="group">
           {page === '...' ? (
-            <span className="flex w-10 h-10 items-center justify-center text-tagline-2 font-medium text-secondary/60 dark:text-accent/60">
+            <span className="flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-tagline-2 font-medium text-secondary/60 dark:text-accent/60">
               ...
             </span>
           ) : (
             <button
               onClick={() => onPageChange(page as number)}
-              className={`flex w-10 h-10 items-center text-tagline-2 font-medium justify-center rounded-full transition-all duration-300 ${
+              className={`flex w-9 h-9 sm:w-10 sm:h-10 items-center text-tagline-2 font-medium justify-center rounded-full transition-all duration-300 ${
                 currentPage === page
                   ? 'bg-primary-500 text-accent'
                   : 'text-tagline-2 dark:text-accent hover:bg-primary-500 hover:text-accent cursor-pointer'
@@ -115,7 +115,7 @@ const Pagination = ({ totalItems, itemsPerPage, currentPage, onPageChange, class
         <button
           onClick={handleNext}
           disabled={currentPage === totalPages}
-          className="flex w-10 h-10 items-center justify-center border border-stroke-3 cursor-pointer dark:border-stroke-7 rounded-full hover:bg-primary-500 duration-300  disabled:cursor-not-allowed disabled:hover:bg-transparent">
+          className="flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center border border-stroke-3 cursor-pointer dark:border-stroke-7 rounded-full hover:bg-primary-500 duration-300  disabled:cursor-not-allowed disabled:hover:bg-transparent">
           <span>
             <svg xmlns="http://www.w3.org/2000/svg" width={14} height={12} viewBox="0 0 14 12" fill="none">
               <path

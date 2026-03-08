@@ -2,15 +2,44 @@ import matter from 'gray-matter';
 import fs from 'node:fs';
 import path from 'node:path';
 import Image from 'next/image';
-import ReactMarkdown from 'react-markdown';
-import type { Components } from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
 import rehypeRaw from 'rehype-raw';
+import rehypeWrapHeadings from '@/utils/rehypeWrapHeadings';
 import remarkWrapHeadings from '@/utils/remarkWrapHeadings';
 import generateTOC, { slugifyTr } from '@/utils/generateTOC';
 import RevealAnimation from '../animation/RevealAnimation';
 import ShareLink from './ShareLink';
 import { Children } from 'react';
+
+const normalizeBlogContentForMobile = (input: string) => {
+  if (!input) {
+    return input;
+  }
+  if (!input.includes('\u00A0') && !input.includes('&nbsp;')) {
+    return input;
+  }
+
+  const protectedBlocks: string[] = [];
+  const protect = (match: string) => {
+    const id = protectedBlocks.push(match) - 1;
+    return `__PROTECTED_BLOCK_${id}__`;
+  };
+
+  let text = input;
+  text = text.replace(/```[\s\S]*?```/g, protect);
+  text = text.replace(/<pre\b[\s\S]*?<\/pre>/gi, protect);
+  text = text.replace(/<code\b[\s\S]*?<\/code>/gi, protect);
+
+  text = text.replace(/\u00A0/g, ' ').replace(/&nbsp;/g, ' ');
+
+  text = text.replace(/__PROTECTED_BLOCK_(\d+)__/g, (_full, rawIndex) => {
+    const index = Number(rawIndex);
+    return protectedBlocks[index] ?? _full;
+  });
+
+  return text;
+};
 
 const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
   const { title, author, authorImage, publishDate, tag, readTime } = blog.data;
@@ -23,13 +52,17 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
     }
   })();
   const resolvedAuthorImage = author === 'Çağatay Güney' && hasCagatayAuthorImage ? cagatayAuthorImage : authorImage;
-  const tocItems = generateTOC(blog.content).filter((item) => item.level >= 2 && item.level <= 4);
+  const normalizedContent = normalizeBlogContentForMobile(blog.content);
+  const showToc = blog.data.showToc === true;
+  const tocItems = showToc ? generateTOC(normalizedContent).filter((item) => item.level >= 2 && item.level <= 4) : [];
 
   const makeHeadingId = (() => {
     const seen: Record<string, number> = {};
     return (headingText: string) => {
       const baseId = slugifyTr(headingText);
-      if (!baseId) return undefined;
+      if (!baseId) {
+        return undefined;
+      }
       const count = (seen[baseId] ?? 0) + 1;
       seen[baseId] = count;
       return count === 1 ? baseId : `${baseId}-${count}`;
@@ -39,8 +72,12 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
   const extractText = (children: React.ReactNode): string => {
     return Children.toArray(children)
       .map((child) => {
-        if (typeof child === 'string') return child;
-        if (typeof child === 'number') return String(child);
+        if (typeof child === 'string') {
+          return child;
+        }
+        if (typeof child === 'number') {
+          return String(child);
+        }
         if (child && typeof child === 'object' && 'props' in (child as any)) {
           return extractText((child as any).props?.children);
         }
@@ -51,7 +88,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
   };
 
   const markdownComponents: Components = {
-    h1: ({ node: _node, children, ...props }) => {
+    h1: ({ children, ...props }) => {
       const id = makeHeadingId(extractText(children));
       return (
         <h2 id={id} {...props}>
@@ -59,7 +96,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
         </h2>
       );
     },
-    h2: ({ node: _node, children, ...props }) => {
+    h2: ({ children, ...props }) => {
       const id = makeHeadingId(extractText(children));
       return (
         <h2 id={id} {...props}>
@@ -67,7 +104,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
         </h2>
       );
     },
-    h3: ({ node: _node, children, ...props }) => {
+    h3: ({ children, ...props }) => {
       const id = makeHeadingId(extractText(children));
       return (
         <h3 id={id} {...props}>
@@ -75,7 +112,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
         </h3>
       );
     },
-    h4: ({ node: _node, children, ...props }) => {
+    h4: ({ children, ...props }) => {
       const id = makeHeadingId(extractText(children));
       return (
         <h4 id={id} {...props}>
@@ -83,8 +120,8 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
         </h4>
       );
     },
-    h5: ({ node: _node, ...props }) => <h5 {...props} />,
-    h6: ({ node: _node, ...props }) => <h6 {...props} />,
+    h5: (props) => <h5 {...props} />,
+    h6: (props) => <h6 {...props} />,
   };
 
   return (
@@ -161,16 +198,20 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
             </div>
           </RevealAnimation>
 
-          {/* === CONTENT + TABLE OF CONTENTS === */}
+          {/* === CONTENT === */}
           <RevealAnimation delay={0.3}>
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 mb-8 items-start">
-              <article className="details-body relative z-10 min-w-0 lg:col-span-8">
-                <ReactMarkdown components={markdownComponents} remarkPlugins={[remarkWrapHeadings]} rehypePlugins={[[rehypeSlug], [rehypeRaw]]}>
-                  {blog.content}
+            <div className={showToc && tocItems.length > 0 ? "grid grid-cols-1 gap-8 lg:grid-cols-12 mb-8 items-start" : "mb-8 text-center-legacy"}>
+              <article className={`details-body relative z-10 min-w-0 ${showToc && tocItems.length > 0 ? "lg:col-span-8" : "mx-auto max-w-[800px]"}`}>
+                <ReactMarkdown
+                  components={markdownComponents}
+                  remarkPlugins={[remarkWrapHeadings]}
+                  rehypePlugins={[rehypeRaw, rehypeSlug, rehypeWrapHeadings]}
+                >
+                  {normalizedContent}
                 </ReactMarkdown>
               </article>
 
-              {tocItems.length > 0 && (
+              {showToc && tocItems.length > 0 && (
                 <>
                   {/* Mobile TOC (collapsible) */}
                   <div className="lg:hidden">

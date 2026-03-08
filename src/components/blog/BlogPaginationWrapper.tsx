@@ -35,21 +35,29 @@ const TR_MONTHS: Record<string, number> = {
 
 const parsePublishDate = (value: unknown): number => {
   const raw = String(value ?? '').trim();
-  if (!raw) return 0;
+  if (!raw) {
+    return 0;
+  }
 
   const parsed = Date.parse(raw);
-  if (!Number.isNaN(parsed)) return parsed;
+  if (!Number.isNaN(parsed)) {
+    return parsed;
+  }
 
   // Examples: "06 Mart 2026", "7 Mart 2026"
   const match = raw.match(/^(\d{1,2})\s+(.+?)\s+(\d{4})$/);
-  if (!match) return 0;
+  if (!match) {
+    return 0;
+  }
 
   const day = Number(match[1]);
   const monthKey = slugifyTr(match[2]);
   const year = Number(match[3]);
 
   const monthIndex = TR_MONTHS[monthKey];
-  if (!Number.isFinite(day) || !Number.isFinite(year) || monthIndex === undefined) return 0;
+  if (!Number.isFinite(day) || !Number.isFinite(year) || monthIndex === undefined) {
+    return 0;
+  }
 
   return Date.UTC(year, monthIndex, day);
 };
@@ -77,7 +85,9 @@ const BlogPaginationWrapper = ({ blogs }: BlogPaginationWrapperProps) => {
     const dateA = parsePublishDate(a.publishDate);
     const dateB = parsePublishDate(b.publishDate);
 
-    if (dateA !== dateB) return dateB - dateA;
+    if (dateA !== dateB) {
+      return dateB - dateA;
+    }
 
     const titleA = a.title;
     const titleB = b.title;
@@ -104,14 +114,14 @@ const BlogPaginationWrapper = ({ blogs }: BlogPaginationWrapperProps) => {
     <>
       {/* Category Tabs */}
       <RevealAnimation delay={0.3}>
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2 md:gap-3">
+        <div className="mb-10 flex items-center justify-start md:justify-center gap-2 md:gap-3 overflow-x-auto no-scrollbar px-1 -mx-1">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.value;
             return (
               <button
                 key={cat.value}
                 onClick={() => handleCategoryChange(cat.value)}
-                className="relative rounded-full px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-medium transition-all duration-300 border backdrop-blur-sm"
+                className="relative shrink-0 rounded-full px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-medium transition-all duration-300 border backdrop-blur-sm"
                 style={{
                   backgroundColor: isActive ? cat.color : 'rgba(255,255,255,0.5)',
                   borderColor: isActive ? cat.color : 'rgba(0,0,0,0.06)',

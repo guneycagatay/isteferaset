@@ -2,6 +2,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { sendEmailNotification } from '@/utils/mailer';
 
 export interface FormSubmission {
     id: string;
@@ -54,6 +55,21 @@ export async function saveFormSubmission(data: Partial<FormSubmission>) {
         submissions.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         fs.writeFileSync(dbPath, JSON.stringify(submissions, null, 2), 'utf-8');
+
+        // Send email notification (async, don't wait for response to return success fast)
+        // However, we are in a 'use server' action, so we should await it if we want it to finish before the response
+        try {
+            await sendEmailNotification({
+                sourcePage: newSubmission.sourcePage,
+                name: newSubmission.name,
+                phone: newSubmission.phone,
+                details: newSubmission.details,
+                website: newSubmission.website,
+                date: newSubmission.date
+            });
+        } catch (mailError) {
+            console.error('Failed to send email:', mailError);
+        }
 
         return { success: true };
     } catch (error) {

@@ -1,14 +1,4 @@
 import { cn } from '@/utils/cn';
-import AsanaLogo from '@public/images/icons/asana-metal.svg';
-import DiscordLogo from '@public/images/icons/discord-metal.svg';
-import DropboxLogo from '@public/images/icons/dropbox-metal.svg';
-import HotjarLogo from '@public/images/icons/hotjar-metal.svg';
-import LatticeLogo from '@public/images/icons/lattice-metal.svg';
-import NotionLogo from '@public/images/icons/notion-metal.svg';
-import OutreachLogo from '@public/images/icons/outreach-metal.svg';
-import ScapicLogo from '@public/images/icons/scapic-metal.svg';
-import SpotifyLogo from '@public/images/icons/spotify-metal.svg';
-import SquarespaceLogo from '@public/images/icons/squarespace-metal.svg';
 import StripeLogo from '@public/images/icons/stripe-metal.svg';
 import Image, { StaticImageData } from 'next/image';
 import Marquee from 'react-fast-marquee';
@@ -26,81 +16,11 @@ interface ClientLogo {
 const clientLogos: ClientLogo[] = [
   {
     id: '1',
-    src: ScapicLogo,
-    alt: 'Scapic company logo',
-    width: 135,
-    height: 45,
-    isFirst: true,
-  },
-  {
-    id: '2',
-    src: AsanaLogo,
-    alt: 'Asana company logo',
-    width: 128,
-    height: 45,
-  },
-  {
-    id: '3',
-    src: DiscordLogo,
-    alt: 'Discord company logo',
-    width: 160,
-    height: 45,
-  },
-  {
-    id: '4',
-    src: DropboxLogo,
-    alt: 'Dropbox company logo',
-    width: 164,
-    height: 45,
-  },
-  {
-    id: '5',
-    src: HotjarLogo,
-    alt: 'Hotjar company logo',
-    width: 124,
-    height: 45,
-  },
-  {
-    id: '6',
-    src: LatticeLogo,
-    alt: 'Lattice company logo',
-    width: 148,
-    height: 45,
-  },
-  {
-    id: '7',
-    src: NotionLogo,
-    alt: 'Notion company logo',
-    width: 128,
-    height: 45,
-  },
-  {
-    id: '8',
-    src: OutreachLogo,
-    alt: 'Outreach company logo',
-    width: 168,
-    height: 45,
-  },
-  {
-    id: '9',
-    src: SpotifyLogo,
-    alt: 'Spotify company logo',
-    width: 136,
-    height: 45,
-  },
-  {
-    id: '10',
-    src: SquarespaceLogo,
-    alt: 'Squarespace company logo',
-    width: 250,
-    height: 45,
-  },
-  {
-    id: '11',
     src: StripeLogo,
     alt: 'Stripe company logo',
     width: 123,
     height: 45,
+    isFirst: true,
   },
 ];
 

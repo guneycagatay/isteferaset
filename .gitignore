@@ -16,6 +16,7 @@
 
 # next.js
 /.next/
+/.next/cache/
 /out/
 
 # production
@@ -24,6 +25,10 @@
 # misc
 .DS_Store
 *.pem
+*.code-workspace
+/denem/
+/s/
+/ssd/
 
 # debug
 npm-debug.log*

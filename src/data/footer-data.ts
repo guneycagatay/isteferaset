@@ -14,8 +14,8 @@ export const footerLinks: FooterData[] = [
     title: 'Hizmetlerimiz',
     links: [
       { label: 'Web Tasarım', href: '/web-tasarim' },
+      { label: 'Google Reklam Yönetimi', href: '/google-reklamlari' },
       { label: 'SEO', href: '/istanbul-seo' },
-      { label: 'Google Reklamları', href: '/google-reklamlari' },
       { label: 'QR Menü', href: '/qr-menu' },
     ],
   },

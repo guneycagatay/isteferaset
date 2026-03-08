@@ -18,7 +18,7 @@ export const mobileMenuData: MobileMenuEntry[] = [
     label: 'Hizmetlerimiz',
     submenu: [
       { id: 'web-tasarim', label: 'Web Tasarım', href: '/web-tasarim' },
-      { id: 'google-ads', label: 'Google Reklamları', href: '/google-reklamlari' },
+      { id: 'google-reklam-yonetimi', label: 'Google Reklam Yönetimi', href: '/google-reklamlari' },
       { id: 'seo', label: 'SEO (Arama Motoru Optimizasyonu)', href: '/istanbul-seo' },
       { id: 'qr-menu', label: 'QR Menü', href: '/qr-menu' },
     ],

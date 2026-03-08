@@ -4,12 +4,15 @@ export const DEFAULT_URL = 'https://tanitimx.com.tr/';
 export const DEFAULT_TITLE = 'TanıtımX | Dijital Pazarlama & Web Tasarım Ajansı';
 export const DEFAULT_DESCRIPTION =
   'TanıtımX, işletmenizi dijital dünyada öne çıkaran profesyonel web tasarım, SEO, Google Ads ve dijital pazarlama çözümleri sunar. Markanızı büyütmek için doğru adrestesiniz.';
-export const DEFAULT_IMAGE_URL = 'https://images.prismic.io/staticmania/aPD-K55xUNkB2D2X_og-image.jpg';
+export const DEFAULT_IMAGE_URL = '/images/og-image.png';
 
 const defaultMetadata: Metadata = {
   metadataBase: new URL(DEFAULT_URL),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
+  verification: {
+    google: 'ujs3Ju425TiggYqQMX1hSE7uAlcFOS65K4F9Lf-wvrU',
+  },
   openGraph: {
     type: 'website',
     siteName: 'TanıtımX',

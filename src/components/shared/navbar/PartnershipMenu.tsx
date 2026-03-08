@@ -1,6 +1,5 @@
 'use client';
-import { DownloadIcon } from '@/icons';
-import { AffiliateIcon, IntegrationIcon, LoginIcon, ReferralProgramIcon, SignUpIcon } from '@/icons/menu-icon';
+import { AffiliateIcon, IntegrationIcon, ReferralProgramIcon, SignUpIcon } from '@/icons/menu-icon';
 import { cn } from '@/utils/cn';
 import type { ComponentType } from 'react';
 import PartnershipMenuLink from './PartnershipMenuLink';
@@ -20,8 +19,8 @@ const partnershipLinks: PartnershipLink[] = [
     icon: IntegrationIcon,
   },
   {
-    title: 'Google Reklamları',
-    description: 'Arama ağında öne çıkın',
+    title: 'Google Reklam Yönetimi',
+    description: 'Google Ads ile hızlı müşteri',
     href: '/google-reklamlari',
     icon: AffiliateIcon,
   },

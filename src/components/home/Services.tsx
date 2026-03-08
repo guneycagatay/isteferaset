@@ -26,15 +26,6 @@ const Services = () => {
                   </p>
                 </RevealAnimation>
               </div>
-              <RevealAnimation delay={0.4}>
-                <div>
-                  <LinkButton
-                    href="/services"
-                    className="btn btn-secondary hover:btn-white dark:btn-transparent btn-md">
-                    Tüm Hizmetleri Gör
-                  </LinkButton>
-                </div>
-              </RevealAnimation>
             </div>
 
             {/* Right: Features Grid */}

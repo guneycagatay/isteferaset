@@ -1,11 +1,5 @@
-import hotjarIcon from '@public/images/icons/hotjar.svg';
-import notionIcon from '@public/images/icons/notion-v2.svg';
-import scapicIcon from '@public/images/icons/scapic.svg';
 import stripeIcon from '@public/images/icons/stripe.svg';
-import nsAvatar17 from '@public/images/ns-avatar-17.png';
-import nsAvatar20 from '@public/images/ns-avatar-20.png';
 import nsAvatar21 from '@public/images/ns-avatar-21.png';
-import nsAvatar23 from '@public/images/ns-avatar-23.png';
 import Image from 'next/image';
 import Link from 'next/link';
 import NumberAnimation from '../animation/NumberAnimation';
@@ -49,55 +43,7 @@ const SpotlightStories = () => {
         </div>
         {/* stories */}
         <article className="flex flex-col items-center justify-center gap-5 lg:flex-row lg:gap-2">
-          <RevealAnimation delay={0.1}>
-            <div className="bg-background-3 dark:bg-background-5 max-w-full rounded-xl p-6 xl:max-w-[316px]">
-              <figure>
-                <Image src={hotjarIcon} alt="story" />
-              </figure>
-              <p className="text-secondary dark:text-accent pt-16 pb-8">
-                We easily converted scripts into natural voices and scaled our ad campaigns faster than ever.
-              </p>
-              <figure className="flex items-center gap-3">
-                <Image
-                  src={nsAvatar20}
-                  className="size-11 rounded-full object-cover object-center"
-                  alt="Andrew Gasiorowski's avatar"
-                  width={44}
-                  height={44}
-                  loading="lazy"
-                />
-                <figure>
-                  <h3 className="text-tagline-1 leading-[1.5] font-semibold sm:text-lg">Andrew Gasiorowski</h3>
-                  <p className="text-tagline-2 text-secondary/60 dark:text-accent/60 font-normal">
-                    NLP Engineer Goodcall
-                  </p>
-                </figure>
-              </figure>
-            </div>
-          </RevealAnimation>
           <div className="max-w-full space-y-5 max-lg:w-full lg:space-y-2">
-            <RevealAnimation delay={0.2}>
-              <div className="bg-background-3 dark:bg-background-5 rounded-xl p-6 xl:max-w-[316px]">
-                <RevealAnimation delay={0.1}>
-                  <span
-                    className="bg-background-12 text-secondary text-tagline-3 rounded-full px-5 py-1.5 font-medium text-nowrap"
-                    role="text"
-                    aria-label="Section category">
-                    Case study
-                  </span>
-                </RevealAnimation>
-                <p className="text-secondary dark:text-accent pt-16 pb-8">
-                  SoundWave Studios boosts video output by 40% using AI-generated voices.
-                </p>
-                <div className="w-[90%] md:w-auto">
-                  <LinkButton
-                    href="case-study/ai-powered-patient-care-solutions-in-healthcare"
-                    className="btn btn-secondary hover:btn-primary dark:btn-accent dark:hover:btn-primary btn-lg mx-auto w-full md:mx-0 md:w-auto">
-                    Read now
-                  </LinkButton>
-                </div>
-              </div>
-            </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <div className="bg-ns-green space-y-3 rounded-xl p-6 xl:max-w-[316px]">
                 <h2 className="text-secondary pt-6 text-4xl font-light sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl xl:leading-[110%]">
@@ -115,7 +61,7 @@ const SpotlightStories = () => {
                 <figure>
                   <Image src={stripeIcon} alt="story" />
                 </figure>
-                <p className="text-secondary dark:text-accent pt-37.5 pb-8">
+                <p className="text-secondary dark:text-accent pt-16 pb-8">
                   The voice clarity and tone customization blew us away!
                 </p>
                 <figure className="flex items-center gap-3">
@@ -130,83 +76,6 @@ const SpotlightStories = () => {
                   <figure>
                     <h3 className="text-tagline-1 leading-[1.5] font-semibold sm:text-lg">Carlos M.</h3>
                     <p className="text-tagline-2 text-secondary/60 dark:text-accent/60 font-normal">Business Owner</p>
-                  </figure>
-                </figure>
-              </div>
-            </RevealAnimation>
-            <RevealAnimation delay={0.2}>
-              <div className="bg-background-3 dark:bg-background-5 rounded-xl p-6 xl:max-w-[316px]">
-                <figure>
-                  <Image src={notionIcon} alt="story" />
-                </figure>
-                <p className="text-secondary dark:text-accent pt-31 pb-8">
-                  We instantly localize our campaigns with natural accents — no extra cost, no delays.
-                </p>
-                <figure className="flex items-center gap-3">
-                  <Image
-                    src={nsAvatar23}
-                    className="size-11 rounded-full object-cover object-center"
-                    alt="Nora Kim.'s avatar"
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                  />
-                  <figure>
-                    <h3 className="text-tagline-1 leading-[1.5] font-semibold sm:text-lg">Nora Kim.</h3>
-                    <p className="text-tagline-2 text-secondary/60 dark:text-accent/60 font-normal">
-                      Marketing Lead, AdPulse Global
-                    </p>
-                  </figure>
-                </figure>
-              </div>
-            </RevealAnimation>
-          </div>
-          <div className="max-w-full space-y-5 lg:space-y-2">
-            <RevealAnimation delay={0.4}>
-              <div className="bg-secondary dark:bg-background-5 rounded-xl p-6 xl:max-w-[316px]">
-                <RevealAnimation delay={0.1}>
-                  <span
-                    className="bg-accent/10 text-tagline-3 rounded-full px-5 py-1.5 font-medium text-nowrap text-white"
-                    role="text"
-                    aria-label="Section category">
-                    Case study
-                  </span>
-                </RevealAnimation>
-                <p className="pt-5 pb-8 text-white">
-                  SoundWave Studios boosts video output by 40% using AI-generated voices.
-                </p>
-                <div className="w-[90%] md:w-auto">
-                  <LinkButton
-                    href="case-study/bright-path-customer-engagement-and-retention"
-                    className="btn btn-white-v2 hover:btn-primary dark:btn-accent dark:hover:btn-primary btn-lg mx-auto w-full md:mx-0 md:w-auto">
-                    Read now
-                  </LinkButton>
-                </div>
-              </div>
-            </RevealAnimation>
-            <RevealAnimation delay={0.3}>
-              <div className="bg-background-3 dark:bg-background-5 rounded-xl p-6 xl:max-w-[316px]">
-                <figure>
-                  <Image src={scapicIcon} alt="story" />
-                </figure>
-                <p className="text-secondary dark:text-accent pt-19 pb-8">
-                  Our explainer videos now sound professional without hiring multiple voice actors. It's a total
-                  game-changer.
-                </p>
-                <figure className="flex items-center gap-3">
-                  <Image
-                    src={nsAvatar17}
-                    className="size-11 rounded-full object-cover object-center"
-                    alt="Liam Brooks's avatar"
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                  />
-                  <figure>
-                    <h3 className="text-tagline-1 leading-[1.5] font-semibold sm:text-lg">Liam Brooks</h3>
-                    <p className="text-tagline-2 text-secondary/60 dark:text-accent/60 font-normal">
-                      Video Producer, BrightMotion
-                    </p>
                   </figure>
                 </figure>
               </div>

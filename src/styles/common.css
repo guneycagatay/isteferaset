@@ -152,6 +152,7 @@ Common Styles all over the sites
 /* ==========BLOG DETAILS========== */
 .details-body {
   @apply mx-auto max-w-[950px] space-y-4 min-w-0;
+  @apply text-[15px] sm:text-base leading-relaxed;
   h2 {
     @apply text-heading-4 md:text-heading-3 font-bold tracking-tight text-secondary dark:text-white;
     @apply mt-8 first:mt-0;
@@ -185,7 +186,7 @@ Common Styles all over the sites
     }
 
     p {
-      @apply text-secondary/70 dark:text-white/70 leading-normal;
+      @apply text-secondary/70 dark:text-white/70 leading-7 sm:leading-8;
     }
 
     blockquote {
@@ -215,7 +216,7 @@ Common Styles all over the sites
   }
 
   > p {
-    @apply text-secondary/70 dark:text-white/70 leading-normal;
+    @apply text-secondary/70 dark:text-white/70 leading-7 sm:leading-8;
   }
 
   > blockquote {
@@ -246,10 +247,19 @@ Common Styles all over the sites
   h4 code {
     overflow-wrap: anywhere;
     word-break: break-word;
+    @apply rounded-md bg-secondary/5 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[0.92em];
   }
 
   pre {
     max-width: 100%;
+    @apply rounded-2xl border border-secondary/10 dark:border-white/10 bg-white/60 dark:bg-white/5;
+    @apply px-4 py-3 sm:px-5 sm:py-4;
+    @apply text-[13px] sm:text-sm leading-6;
+    @apply overscroll-x-contain;
+  }
+
+  pre code {
+    @apply block whitespace-pre;
   }
 
   img,

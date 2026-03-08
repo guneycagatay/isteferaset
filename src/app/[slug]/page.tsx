@@ -7,6 +7,97 @@ import getMarkDownContent from '@/utils/getMarkDownContent';
 import getMarkDownData from '@/utils/getMarkDownData';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { SITE_URL } from '../robots';
+
+const toBaseUrl = (value: string) => value.replace(/\/+$/, '');
+
+const toIsoDate = (value: unknown): string | undefined => {
+    const raw = String(value ?? '').trim();
+    if (!raw) {
+        return undefined;
+    }
+
+    const parsed = Date.parse(raw);
+    if (!Number.isNaN(parsed)) {
+        return new Date(parsed).toISOString();
+    }
+
+    // Examples: "06 Mart 2026", "7 Mart 2026"
+    const match = raw.match(/^(\d{1,2})\s+(.+?)\s+(\d{4})$/);
+    if (!match) {
+        return undefined;
+    }
+
+    const day = Number(match[1]);
+    const monthRaw = match[2].toLocaleLowerCase('tr-TR');
+    const year = Number(match[3]);
+
+    const months: Record<string, number> = {
+        ocak: 0,
+        şubat: 1,
+        subat: 1,
+        mart: 2,
+        nisan: 3,
+        mayıs: 4,
+        mayis: 4,
+        haziran: 5,
+        temmuz: 6,
+        ağustos: 7,
+        agustos: 7,
+        eylül: 8,
+        eylul: 8,
+        ekim: 9,
+        kasım: 10,
+        kasim: 10,
+        aralık: 11,
+        aralik: 11,
+    };
+
+    const monthIndex = months[monthRaw];
+    if (!Number.isFinite(day) || !Number.isFinite(year) || monthIndex === undefined) {
+        return undefined;
+    }
+    return new Date(Date.UTC(year, monthIndex, day)).toISOString();
+};
+
+const buildJsonLd = (type: 'BlogPosting' | 'Service' | 'CreativeWork' | 'Organization', url: string, data: Record<string, unknown>) => {
+    const baseUrl = toBaseUrl(SITE_URL);
+    const organizationId = `${baseUrl}#organization`;
+    const websiteId = `${baseUrl}#website`;
+
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Organization',
+                '@id': organizationId,
+                name: 'TanıtımX',
+                url: baseUrl,
+                logo: {
+                    '@type': 'ImageObject',
+                    url: `${baseUrl}/images/logo-header.png`,
+                },
+            },
+            {
+                '@type': 'WebSite',
+                '@id': websiteId,
+                url: baseUrl,
+                name: 'TanıtımX',
+                inLanguage: 'tr-TR',
+                publisher: { '@id': organizationId },
+            },
+            {
+                '@type': type,
+                url,
+                mainEntityOfPage: url,
+                isPartOf: { '@id': websiteId },
+                publisher: { '@id': organizationId },
+                inLanguage: 'tr-TR',
+                ...data,
+            },
+        ],
+    };
+};
 
 export async function generateStaticParams() {
     const blogs = getMarkDownData('src/data/blogs');
@@ -55,13 +146,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const slug = (await params).slug;
+    const baseUrl = toBaseUrl(SITE_URL);
+    const pageUrl = `${baseUrl}/${slug}`;
 
     // Try to find the content in the order of priority
     // Service
     let content = getMarkDownContent('src/data/services/', slug);
     if (content.data?.title) {
+        const jsonLd = buildJsonLd('Service', pageUrl, {
+            name: String((content.data as any).title ?? ''),
+            description: String((content.data as any).description ?? ''),
+            image: (content.data as any).thumbnail ? `${baseUrl}${String((content.data as any).thumbnail)}` : undefined,
+            provider: { '@type': 'Organization', '@id': `${baseUrl}#organization` },
+        });
         return (
             <main className="bg-background-3 dark:bg-background-7">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <ServiceContents slug={slug} />
                 {/* CTA removed as requested */}
             </main>
@@ -71,8 +171,24 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     // Blog
     content = getMarkDownContent('src/data/blogs/', slug);
     if (content.data?.title) {
+        const published = toIsoDate((content.data as any).publishDate);
+        const modified = toIsoDate((content.data as any).lastModified ?? (content.data as any).updatedAt);
+        const jsonLd = buildJsonLd('BlogPosting', pageUrl, {
+            headline: String((content.data as any).title ?? ''),
+            description: String((content.data as any).description ?? ''),
+            datePublished: published,
+            dateModified: modified ?? published,
+            author: (content.data as any).author
+                ? {
+                      '@type': 'Person',
+                      name: String((content.data as any).author),
+                  }
+                : undefined,
+            image: (content.data as any).thumbnail ? `${baseUrl}${String((content.data as any).thumbnail)}` : undefined,
+        });
         return (
             <main className="bg-background-3 dark:bg-background-7">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <BlogContent blog={content} />
                 {/* CTA removed as requested */}
             </main>
@@ -82,8 +198,13 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     // Case Study
     content = getMarkDownContent('src/data/case-study/', slug);
     if (content.data?.title) {
+        const jsonLd = buildJsonLd('CreativeWork', pageUrl, {
+            name: String((content.data as any).title ?? ''),
+            description: String((content.data as any).description ?? ''),
+        });
         return (
             <main className="bg-background-3 dark:bg-background-7">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <CaseStudyDetails slug={slug} />
                 {/* CTA removed as requested */}
             </main>
@@ -92,9 +213,14 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
     // Customer Reference
     content = getMarkDownContent('src/data/customer/', slug);
-    if (content.data?.name) {
+    if ((content.data as any)?.name || (content.data as any)?.title) {
+        const jsonLd = buildJsonLd('Organization', pageUrl, {
+            name: String((content.data as any).name ?? (content.data as any).title ?? ''),
+            description: String((content.data as any).description ?? ''),
+        });
         return (
             <main className="bg-background-3 dark:bg-background-7">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <CustomerContent slug={slug} />
             </main>
         );

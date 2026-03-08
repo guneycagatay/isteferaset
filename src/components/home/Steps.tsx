@@ -73,7 +73,7 @@ const Steps = () => {
             <RevealAnimation delay={0.6}>
               <div className="text-start">
                 <LinkButton
-                  href="/process"
+                  href="/felsefemiz"
                   className="btn btn-secondary btn-md dark:btn-transparent hover:btn-white"
                   aria-label="Yaklaşımımız hakkında bilgi alın">
                   Yaklaşımımız Hakkında Bilgi Alın
