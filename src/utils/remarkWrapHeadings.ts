@@ -12,7 +12,9 @@ const isHeading = (node: MdAstNode) => node?.type === 'heading' && typeof node.d
 // This keeps the blog post "boxed" per-section instead of boxing every paragraph.
 export default function remarkWrapHeadings() {
   return (tree: MdAstNode) => {
-    if (!tree || tree.type !== 'root' || !Array.isArray(tree.children)) return;
+    if (!tree || tree.type !== 'root' || !Array.isArray(tree.children)) {
+      return;
+    }
 
     const nextChildren: MdAstNode[] = [];
     let currentSection: MdAstNode | null = null;
