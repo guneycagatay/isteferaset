@@ -47,28 +47,10 @@ const resourceSections: ResourceSection[] = [
         icon: DocsIcon,
       },
       {
-        title: 'Tutorials',
-        description: 'Step-by-step guides to help you get started.',
-        href: '/tutorial',
-        icon: TutorialIcon,
-      },
-      {
-        title: 'FAQ',
-        description: 'Frequently asked questions and answers.',
-        href: '/faq',
-        icon: FaqIcon,
-      },
-      {
         title: 'Case Studies',
         description: 'Real-world examples of how the product is used.',
         href: '/case-study',
         icon: CaseStudyICon,
-      },
-      {
-        title: 'Whitepapers',
-        description: 'Detailed whitepapers on the product.',
-        href: '/whitepaper',
-        icon: WhitePaperIcon,
       },
       {
         title: 'Support',
@@ -82,28 +64,10 @@ const resourceSections: ResourceSection[] = [
     title: 'Knowledge & Research',
     links: [
       {
-        title: 'Use Cases',
-        description: 'Explore real-world scenarios where our web hosting delivers results.',
-        href: '/use-case',
-        icon: UseCaseIcon,
-      },
-      {
-        title: 'Success Stories',
-        description: 'Discover measurable outcomes achieved by clients.',
-        href: '/success-stories',
-        icon: SuccessIcon,
-      },
-      {
         title: 'Analytics',
         description: 'Dive into performance metrics and data insights.',
         href: '/analytics',
         icon: AnalyticsIcon,
-      },
-      {
-        title: 'Changelog',
-        description: 'Stay updated with the latest changes and improvements.',
-        href: '/changelog',
-        icon: ChangeLogIcon,
       },
       {
         title: 'Glossary',
@@ -118,11 +82,6 @@ const resourceSections: ResourceSection[] = [
     variant: 'compact',
     links: [
       {
-        title: 'Security',
-        href: '/security',
-        icon: SecurityIcon,
-      },
-      {
         title: 'GDPR Compliance',
         href: '/gdpr',
         icon: GDPRIcon,
@@ -133,19 +92,9 @@ const resourceSections: ResourceSection[] = [
         icon: PrivacyIcon,
       },
       {
-        title: 'Terms & Conditions',
-        href: '/terms-conditions',
-        icon: RefundPolicyIcon,
-      },
-      {
         title: 'Press Coverage',
         href: '/press',
         icon: PressIcon,
-      },
-      {
-        title: 'Affiliate Policy',
-        href: '/affiliate-policy',
-        icon: AffiliatePolicyIcon,
       },
       {
         title: 'Legal',

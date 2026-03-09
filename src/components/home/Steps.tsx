@@ -47,7 +47,7 @@ const Steps = () => {
   return (
     <RevealAnimation delay={0.1}>
       <section
-        className="-mt-[160px] pt-14 pb-14 sm:-mt-0 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]"
+        className="pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]"
         aria-label="Application Steps">
         <div className="main-container">
           <div className="space-y-14">

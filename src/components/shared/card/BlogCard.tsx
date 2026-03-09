@@ -40,7 +40,7 @@ const BlogCard = ({ blog, className }: BlogCardProps) => {
             {/* Title & Description - flex-1 to push footer down */}
             <div className="flex-1 min-w-0">
               <h3 className="text-lg md:text-xl font-bold text-secondary dark:text-white leading-snug mb-2 group-hover:text-primary-500 transition-colors duration-300 line-clamp-2 break-words">
-                {blog?.title}
+                {blog?.title?.replace(/\s*-\s*tanitimx\.com/i, '')}
               </h3>
               <p className="text-sm text-secondary/60 dark:text-accent/60 line-clamp-3 leading-relaxed break-words">
                 {blog?.description}

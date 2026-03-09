@@ -141,7 +141,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
               {/* Title & Meta */}
               <div className="p-5 sm:p-6 md:p-10">
                 <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-secondary dark:text-white leading-tight mb-4 md:mb-5 tracking-tight">
-                  {title}
+                  {title.replace(/\s*-\s*tanitimx\.com/i, '')}
                 </h1>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">

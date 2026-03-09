@@ -3,8 +3,8 @@
   "version": "2.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 3003",
-    "dev:3003": "next dev --turbopack -p 3003",
+    "dev": "next dev --turbopack -p 4444",
+    "dev:4444": "next dev --turbopack -p 4444",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",

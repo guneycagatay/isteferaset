@@ -44,7 +44,7 @@ const BlogCardV1 = ({ blog, className }: BlogCardV1Props) => {
           <div>
             <h3 className="sm:text-heading-5 text-heading-6 mb-2 font-normal">
               <Link href={`/${blog.slug}`} aria-label="Read more about electronic prescription in finance sector">
-                {blog?.title}
+                {blog?.title?.replace(/\s*-\s*tanitimx\.com/i, '')}
               </Link>
             </h3>
             <p className="text-tagline-1 text-secondary/60 dark:text-accent/60 line-clamp-2 font-normal">

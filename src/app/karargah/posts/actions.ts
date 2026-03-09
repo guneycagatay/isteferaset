@@ -1,14 +1,23 @@
 'use server';
 
-// Database functions removed as part of Supabase integration removal.
-// All blog and service data is now managed via local markdown files.
+import getMarkDownContent from '@/utils/getMarkDownContent';
+import getMarkDownData from '@/utils/getMarkDownData';
+import path from 'path';
+
+const BLOGS_DIR = path.join(process.cwd(), 'src/data/blogs');
 
 export async function getPostBySlug(slug: string): Promise<any> {
-    return null;
+    const result = getMarkDownContent(BLOGS_DIR + '/', slug);
+    if (result.isEmpty) return null;
+    return {
+        ...result.data,
+        slug,
+        content: result.content,
+    };
 }
 
 export async function getPosts(): Promise<any[]> {
-    return [];
+    return getMarkDownData(BLOGS_DIR, true, 'publishDate');
 }
 
 export async function savePost(formData: any, oldSlug?: string) {
@@ -18,3 +27,4 @@ export async function savePost(formData: any, oldSlug?: string) {
 export async function deletePost(slug: string) {
     return { success: false, error: 'Veritabanı kaldırıldı. Lütfen dosyaları manuel silin.' };
 }
+
